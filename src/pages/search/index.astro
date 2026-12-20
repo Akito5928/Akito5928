@@ -19,7 +19,7 @@ if (!input || !status || !results) throw new Error('Search UI is incomplete');
 let ready = false;
 function render() {
   const query = input!.value.trim().toLocaleLowerCase();
-  results!replaceChildren();
+  results!.replaceChildren();
   if (!query) { status!.textContent = ready ? 'キーワードを入力してください。' : '検索データを読み込んでいます...'; return; }
   if (!ready) return;
   const terms = query.split(/\\s+/).filter(Boolean);
@@ -30,9 +30,9 @@ function render() {
     const date = document.createElement('time'); date.dateTime = entry.date; date.textContent = new Intl.DateTimeFormat('ja-JP',{dateStyle:'medium'}).format(new Date(entry.date));
     const heading = document.createElement('h2'); const link = document.createElement('a'); link.href = entry.url; link.textContent = entry.title; heading.append(link);
     const description = document.createElement('p'); description.textContent = entry.description;
-    article.append(date,heading,description); results!append(article);
+    article.append(date,heading,description); results!.append(article);
   }
-  if (!matches.length) { const empty=document.createElement('p'); empty.textContent='一致する記事はありません。別のキーワードを試してください。'; results!append(empty); }
+  if (!matches.length) { const empty=document.createElement('p'); empty.textContent='一致する記事はありません。別のキーワードを試してください。'; results!.append(empty); }
 }
 input!.addEventListener('input', render);
 fetch('/search-index.json').then((r)=>{if(!r.ok)throw new Error();return r.json();}).then((data)=>{entries=data;ready=true;render();}).catch(()=>{status!.textContent='検索データを読み込めませんでした。';});
