@@ -64,7 +64,7 @@ Draft articles are excluded from article lists, tag archives, and static article
 - Articles without a published counterpart do not show a misleading language-switch link.
 - Reading time is estimated using language-aware character/word counts.
 
-Full-text search, RSS, and sitemap integration are scheduled for subsequent blog-engine work.
+Full-text search is available at `/search/` (Japanese) and `/en/search/` (English). A static search index is generated from published posts only. RSS 2.0 feeds are available at `/rss.xml` and `/en/rss.xml`; each feed contains only its language’s published articles. Sitemap integration and broader SEO checks are scheduled for Phase 5.
 
 ## Starter templates
 

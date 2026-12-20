@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="en" title="Blog Search" description="Search all articles on Akito's Website.">
+  <main id="main" class="container search-page">
+    <a class="back" href="/en/blog/">← Blog</a><p class="eyebrow">SEARCH</p><h1>Search articles</h1>
+    <p class="intro">Search article titles, summaries, and full text.</p>
+    <label for="blog-search">Search keywords</label><input id="blog-search" type="search" placeholder="Enter keywords..." autocomplete="off" />
+    <p id="search-status" class="status" aria-live="polite">Loading search index...</p><div id="search-results" class="results"></div>
+  </main>
+</BaseLayout>
+<script>
+const input = document.querySelector('#blog-search');
+const status = document.querySelector('#search-status');
+const results = document.querySelector('#search-results');
+let entries = [];
+let ready = false;
+function render() {
+  const query = input.value.trim().toLocaleLowerCase();
+  results.replaceChildren();
+  if (!query) { status.textContent = ready ? 'Enter a keyword to begin.' : 'Loading search index...'; return; }
+  if (!ready) return;
+  const terms = query.split(/\\s+/).filter(Boolean);
+  const matches = entries.filter((entry) => entry.lang === 'en' && terms.every((term) => (entry.title+' '+entry.description+' '+entry.body+' '+entry.tags.join(' ')).toLocaleLowerCase().includes(term))).slice(0, 50);
+  status.textContent = matches.length + ' article(s) found.';
+  for (const entry of matches) {
+    const article = document.createElement('article'); article.className = 'result';
+    const date = document.createElement('time'); date.dateTime = entry.date; date.textContent = new Intl.DateTimeFormat('en-US',{dateStyle:'medium'}).format(new Date(entry.date));
+    const heading = document.createElement('h2'); const link = document.createElement('a'); link.href = entry.url; link.textContent = entry.title; heading.append(link);
+    const description = document.createElement('p'); description.textContent = entry.description;
+    article.append(date,heading,description); results.append(article);
+  }
+  if (!matches.length) { const empty=document.createElement('p'); empty.textContent='No matching articles. Try another keyword.'; results.append(empty); }
+}
+input.addEventListener('input', render);
+fetch('/search-index.json').then((r)=>{if(!r.ok)throw new Error();return r.json();}).then((data)=>{entries=data;ready=true;render();}).catch(()=>{status.textContent='Could not load the search index.';});
+</script>
+<style>
+.search-page{max-width:760px;padding-block:3rem 7rem}.back{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.4rem,7vw,3.7rem);letter-spacing:-.05em;margin:.2em 0}.intro,.status{color:var(--color-muted)}label{display:block;margin-top:2rem;margin-bottom:.5rem;font-weight:650}input{width:100%;padding:1rem;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);color:var(--color-text);font:inherit}.status{min-height:1.5em;margin:1rem 0}.results{border-top:1px solid var(--color-border)}.result{padding:1.4rem 0;border-bottom:1px solid var(--color-border)}.result time{font-size:.85rem;color:var(--color-muted)}.result h2{font-size:1.25rem;margin:.35rem 0}.result h2 a{color:var(--color-text);text-decoration:none}.result p{color:var(--color-muted)}
+</style>
