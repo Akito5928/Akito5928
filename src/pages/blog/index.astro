@@ -1,18 +1,32 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPostUrl, sortPosts, formatPostDate } from '../../lib/blog';
+
+const posts = sortPosts(await getCollection('blog', ({ data }) => data.lang === 'ja' && !data.draft));
 ---
 <BaseLayout title="Blog" description="Akitoのブログ">
-  <main class="container page">
-    <a href="/">← Home</a>
+  <main id="main" class="container page">
+    <a class="back" href="/">← Home</a>
     <p class="eyebrow">BLOG</p>
     <h1>Notes & ideas.</h1>
-    <p>ブログシステムを準備しています。記事は <code>blog/ja/</code> または <code>blog/en/</code> にMarkdownで追加できるようにします。</p>
+    <p class="intro">開発の記録、考えたこと、日々のメモ。</p>
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post) => (
+          <article class="post">
+            <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'ja')}</time>
+            <h2><a href={getPostUrl(post)}>{post.data.title}</a></h2>
+            <p>{post.data.description}</p>
+            {post.data.tags.length > 0 && <ul class="tags">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="empty">まだ記事はありません。記事を <code>blog/ja/</code> に追加すると、ここに自動で表示されます。</p>
+    )}
   </main>
 </BaseLayout>
 <style>
-.page { max-width:760px; padding-block:3rem 7rem; }
-.page > a { color:var(--color-muted); text-decoration:none; }
-.eyebrow { margin-top:4rem; color:var(--color-accent); font-size:.75rem; font-weight:700; letter-spacing:.16em; }
-h1 { font-size:clamp(2.5rem,7vw,4rem); letter-spacing:-.05em; }
-p { color:var(--color-muted); }
+.page{max-width:760px;padding-block:3rem 7rem}.back{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em;margin:.2em 0}.intro,.empty{color:var(--color-muted)}.post-list{margin-top:3rem;border-top:1px solid var(--color-border)}.post{padding:1.6rem 0;border-bottom:1px solid var(--color-border)}time{font-size:.85rem;color:var(--color-muted)}h2{margin:.35rem 0;font-size:1.35rem;letter-spacing:-.02em}h2 a{color:var(--color-text);text-decoration:none}h2 a:hover{color:var(--color-accent)}.post p{margin:.35rem 0;color:var(--color-muted)}.tags{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:.8rem 0 0}.tags li{font-size:.75rem;color:var(--color-accent);background:color-mix(in srgb,var(--color-accent),transparent 92%);padding:.15rem .55rem;border-radius:999px}
 </style>
