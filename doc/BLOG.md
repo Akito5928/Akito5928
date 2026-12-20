@@ -32,7 +32,7 @@ draft: false
 本文をMarkdownで書きます。
 ```
 
-English articles use `lang: en` and live under `blog/en/`. Use the same `translationKey` to associate Japanese and English translations. The key is optional until translation switching is implemented.
+English articles use `lang: en` and live under `blog/en/`. Use the same `translationKey` to associate Japanese and English translations. When both published articles share the same key, each article automatically displays a link to its counterpart. The key is optional for articles that have no translation.
 
 ## Frontmatter
 
@@ -60,9 +60,11 @@ Draft articles are excluded from article lists, tag archives, and static article
 - Article dates, tags, and estimated reading times are shown.
 - Article headings (H2/H3) generate a table of contents when present.
 - Newer and older article navigation is shown at the bottom of each article.
+- Published Japanese/English counterparts sharing the same `translationKey` show a language-switch link near the article title. Draft counterparts are ignored.
+- Articles without a published counterpart do not show a misleading language-switch link.
 - Reading time is estimated using language-aware character/word counts.
 
-Translation switching, full-text search, RSS, and sitemap integration are scheduled for subsequent blog-engine work.
+Full-text search, RSS, and sitemap integration are scheduled for subsequent blog-engine work.
 
 ## Starter templates
 

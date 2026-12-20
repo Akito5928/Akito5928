@@ -42,3 +42,15 @@ export function getTagSlug(tag: string): string {
 export function getTagUrl(tag: string, lang: 'ja' | 'en'): string {
   return lang === 'en' ? `/en/blog/tags/${encodeURIComponent(getTagSlug(tag))}/` : `/blog/tags/${encodeURIComponent(getTagSlug(tag))}/`;
 }
+
+/** Find the published counterpart of an article in the other language. */
+export function findTranslatedPost(post: BlogPost, posts: BlogPost[]): BlogPost | undefined {
+  const key = post.data.translationKey;
+  if (!key) return undefined;
+  return posts.find((candidate) =>
+    candidate.id !== post.id &&
+    candidate.data.lang !== post.data.lang &&
+    !candidate.data.draft &&
+    candidate.data.translationKey === key
+  );
+}
