@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Links" description="Akitoの外部リンク">
+  <main class="container page">
+    <a href="/">← Home</a>
+    <p class="eyebrow">LINKS</p>
+    <h1>Find me elsewhere.</h1>
+    <ul>
+      <li><a href="https://github.com/Akito5928" rel="me">GitHub</a></li>
+      <li><a href="https://x.com/Akito_5928" rel="me">X</a></li>
+    </ul>
+  </main>
+</BaseLayout>
+<style>
+.page { max-width:760px; padding-block:3rem 7rem; }
+.page > a { color:var(--color-muted); text-decoration:none; }
+.eyebrow { margin-top:4rem; color:var(--color-accent); font-size:.75rem; font-weight:700; letter-spacing:.16em; }
+h1 { font-size:clamp(2.5rem,7vw,4rem); letter-spacing:-.05em; }
+li { margin-block:1rem; }
+</style>
