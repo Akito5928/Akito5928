@@ -26,6 +26,7 @@ lang: ja
 translationKey: my-first-post
 tags:
   - Development
+ogImage: /blog/images/my-first-post.png
 draft: false
 ---
 
@@ -45,9 +46,14 @@ English articles use `lang: en` and live under `blog/en/`. Use the same `transla
 | `updatedDate` | No | Last updated date |
 | `translationKey` | No | Shared key for translations |
 | `tags` | No | List of tags |
+| `ogImage` | No | Article-specific social preview image path or absolute URL |
 | `draft` | No | Set `true` to exclude from production |
 
 Draft articles are excluded from article lists, tag archives, and static article routes. Keep unfinished writing marked `draft: true`.
+
+## SEO and social previews
+
+Every page has a canonical URL, language alternate metadata, Open Graph metadata, and an X large-image card. Blog articles can override the shared `/og-default.svg` preview by setting `ogImage`. Prefer a 1200×630 image for article-specific previews.
 
 ## Current implementation
 
@@ -63,9 +69,7 @@ Draft articles are excluded from article lists, tag archives, and static article
 - Published Japanese/English counterparts sharing the same `translationKey` show a language-switch link near the article title. Draft counterparts are ignored.
 - Articles without a published counterpart do not show a misleading language-switch link.
 - Reading time is estimated using language-aware character/word counts.
-
-Full-text search is available at `/search/` (Japanese) and `/en/search/` (English). A static search index is generated from published posts only. RSS 2.0 feeds are available at `/rss.xml` and `/en/rss.xml`; each feed contains only its language’s published articles. Sitemap integration and broader SEO checks are scheduled for Phase 5.
-
-## Starter templates
-
-Copy `blog/ja/_template.md` or `blog/en/_template.md` when creating a new article. The templates are intentionally marked `draft: true`; change this to `false` only when the article is ready to publish.
+- Static full-text search is available at `/search/` and `/en/search/`.
+- RSS feeds are available at `/rss.xml` and `/en/rss.xml`.
+- Search pages and the JSON search index are discouraged from indexing through robots directives.
+- Sitemap contains published static routes and generated article routes, excluding search, RSS, and 404 endpoints.

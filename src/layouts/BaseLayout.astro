@@ -6,11 +6,55 @@ interface Props {
   title?: string;
   description?: string;
   lang?: 'ja' | 'en';
+  image?: string;
+  alternates?: { ja?: string; en?: string };
+  structuredData?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
-const { title = siteConfig.title, description = siteConfig.description, lang = 'ja' } = Astro.props;
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  lang = 'ja',
+  image,
+  alternates,
+  structuredData,
+  noindex = false,
+} = Astro.props;
+
 const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).href;
+const defaultImage = new URL('/og-default.svg', siteConfig.url).href;
+const ogImage = image ? new URL(image, siteConfig.url).href : defaultImage;
+const isEnglishPath = Astro.url.pathname.startsWith('/en/');
+const counterpartPath = isEnglishPath
+  ? Astro.url.pathname.replace(/^\/en\//, '/')
+  : `/en${Astro.url.pathname}`;
+const languageAlternates = alternates ?? {
+  ja: isEnglishPath ? counterpartPath : Astro.url.pathname,
+  en: isEnglishPath ? Astro.url.pathname : counterpartPath,
+};
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Akito',
+  url: siteConfig.url,
+  sameAs: ['https://github.com/Akito5928'],
+};
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  inLanguage: ['ja', 'en'],
+  author: { '@id': `${siteConfig.url}/#person` },
+};
+const pageSchema = structuredData
+  ? { ...structuredData, '@context': 'https://schema.org' }
+  : undefined;
+const jsonLd = [personSchema, websiteSchema, ...(pageSchema ? [pageSchema] : [])]
+  .map((schema) => JSON.stringify(schema).replace(/</g, '\\u003c'));
 ---
 <!doctype html>
 <html lang={lang}>
@@ -19,14 +63,27 @@ const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta property="og:type" content={structuredData ? 'article' : 'website'} />
     <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="ja" href={new URL(languageAlternates.ja ?? '/', siteConfig.url).href} />
+    <link rel="alternate" hreflang="en" href={new URL(languageAlternates.en ?? '/en/', siteConfig.url).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(languageAlternates.ja ?? '/', siteConfig.url).href} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="Blog RSS" href={lang === "en" ? "/en/rss.xml" : "/rss.xml"} />
+    <link rel="alternate" type="application/rss+xml" title={lang === 'en' ? 'Blog RSS (English)' : 'ブログ RSS'} href={lang === 'en' ? '/en/rss.xml' : '/rss.xml'} />
+    {jsonLd.map((json) => <script type="application/ld+json" set:html={json} />)}
     <script is:inline>
       (() => {
         const saved = localStorage.getItem('theme');

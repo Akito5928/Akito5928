@@ -1,8 +1,8 @@
 # Akito's Website — Official Specification
 
-Version: 1.0.0
+Version: 1.1.0
 
-The authoritative project specification is maintained in the project planning conversation and this document is its repository copy. The implementation is divided into six phases.
+The authoritative project specification is maintained in the project planning conversation and this document is its repository copy.
 
 ## Product
 
@@ -44,13 +44,21 @@ The root-level blog/ directory is the only source of truth.
 - Discover articles automatically at build time
 - Pair translations using translationKey
 - Exclude drafts from production pages, search, RSS, and sitemap
+- Optional ogImage frontmatter for article-specific social previews
 - Sort newest first
 - 10 articles per page
 - Tags, article pages, table of contents, previous/next navigation, reading time, RSS, and static full-text search
 
 ## SEO and privacy
 
-Generate canonical URLs, Open Graph metadata, language alternates, sitemap, robots.txt, and RSS. Do not add analytics or ad tracking.
+- Absolute canonical URLs on all shared-layout pages
+- Japanese/English hreflang and x-default alternates
+- Open Graph and X summary_large_image metadata
+- Shared default social preview with per-page and per-article overrides
+- Generated XML sitemap; search pages, search index, RSS and 404 excluded
+- robots.txt with sitemap discovery and search-interface crawl directives
+- Person, WebSite, and BlogPosting JSON-LD
+- No analytics, advertising, or tracking scripts
 
 ## Contact
 
@@ -66,7 +74,7 @@ Use the existing repository and direct commits to main. GitHub Actions builds an
 2. Main website pages
 3. Internationalization
 4. Blog engine
-5. Search, theme, SEO, and refinements
+5. SEO, search, theme, and refinements
 6. Testing and release
 
 The exact behavior must satisfy the acceptance criteria in the project specification. See the other files in this directory for implementation and operation details.

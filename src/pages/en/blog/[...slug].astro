@@ -13,8 +13,24 @@ const { post, newer, older, translation } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const readingTime = estimateReadingTime(post.body ?? '', 'en');
+const articleUrl = new URL(getPostUrl(post), 'https://akito5928.f5.si').href;
+const alternateEn = articleUrl;
+const alternateJa = translation ? new URL(getPostUrl(translation), 'https://akito5928.f5.si').href : undefined;
+const articleSchema = {
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
+  inLanguage: 'en',
+  mainEntityOfPage: articleUrl,
+  url: articleUrl,
+  author: { '@type': 'Person', name: 'Akito', url: 'https://akito5928.f5.si' },
+  publisher: { '@type: 'Person', name: 'Akito' },
+  ...(post.data.ogImage ? { image: new URL(post.data.ogImage, 'https://akito5928.f5.si').href } : {}),
+};
 ---
-<BaseLayout lang="en" title={post.data.title} description={post.data.description}>
+<BaseLayout lang="en" title={post.data.title} description={post.data.description} image={post.data.ogImage} alternates={{ en: alternateEn, ...(alternateJa ? { ja: alternateJa } : {}) }} structuredData={articleSchema}>
   <main id="main" class="container article-page">
     <div class="article-top"><a class="back" href="/en/blog/">← Blog</a>{translation && <a class="translation-link" href={getPostUrl(translation)} lang="ja">日本語で読む →</a>}</div><article>
       <header><p class="eyebrow">BLOG</p><h1>{post.data.title}</h1><p class="description">{post.data.description}</p>

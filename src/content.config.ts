@@ -11,6 +11,7 @@ const blog = defineCollection({
     lang: z.enum(['ja', 'en']),
     translationKey: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    ogImage: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
