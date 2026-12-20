@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found" description="ページが見つかりません。">
+  <main class="container not-found">
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <p>お探しのページは見つかりませんでした。</p>
+    <a href="/">ホームへ戻る ↗</a>
+  </main>
+</BaseLayout>
+<style>
+.not-found { min-height:75vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+.eyebrow { color:var(--color-accent); font-weight:700; letter-spacing:.16em; }
+h1 { font-size:clamp(2.5rem,7vw,4rem); letter-spacing:-.05em; }
+p { color:var(--color-muted); }
+</style>
