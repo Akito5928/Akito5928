@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageSwitch from '../../components/LanguageSwitch.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
+---
+<BaseLayout lang="en" title="About" description="About Akito.">
+  <main class="container page"><div class="top"><a href="/en/">← Home</a><span><LanguageSwitch lang="en" href="/about/" /> <ThemeToggle /></span></div>
+    <p class="eyebrow">ABOUT</p><h1>About me</h1>
+    <p>Hello, I'm Akito. I'm a student interested in programming and software development.</p>
+    <p>I love coming up with new ideas and turning my imagination into something real.</p>
+    <h2>Why I love creating</h2><p>My main interest is software development, but I enjoy exploring different areas, including applications, programming languages, and developer tools.</p>
+    <h2>My dream</h2><p>My dream is to create something that becomes a natural part of everyone's everyday life. I'll keep learning, exploring, and creating.</p>
+  </main>
+</BaseLayout>
+<style>
+.page{max-width:760px;padding-block:2rem 7rem}.top{display:flex;justify-content:space-between;align-items:center}.top>a{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em}h2{margin-top:2.5rem}p{color:var(--color-muted);line-height:1.9}
+</style>
