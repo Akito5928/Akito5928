@@ -1,0 +1,9 @@
+---
+interface Props { href?: string; lang?: 'ja' | 'en'; }
+const { href = '/', lang = 'ja' } = Astro.props;
+---
+<a class="language-switch" href={href} lang={lang === 'ja' ? 'en' : 'ja'} aria-label={lang === 'ja' ? 'Switch to English' : '日本語に切り替え'}>{lang === 'ja' ? 'EN' : 'JA'}</a>
+<style>
+.language-switch { color:var(--color-muted); font-size:.85rem; font-weight:650; text-decoration:none; }
+.language-switch:hover { color:var(--color-text); }
+</style>
