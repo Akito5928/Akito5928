@@ -8,12 +8,9 @@ interface Props {
   lang?: 'ja' | 'en';
 }
 
-const {
-  title = siteConfig.title,
-  description = siteConfig.description,
-  lang = 'ja',
-} = Astro.props;
+const { title = siteConfig.title, description = siteConfig.description, lang = 'ja' } = Astro.props;
 const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).href;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -26,9 +23,16 @@ const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={Astro.url.href} />
-    <link rel="canonical" href={Astro.url.href} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (systemDark ? 'dark' : 'light');
+      })();
+    </script>
     <title>{pageTitle}</title>
   </head>
   <body>
