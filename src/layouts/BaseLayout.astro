@@ -77,9 +77,9 @@ const jsonLd = [personSchema, websiteSchema, ...(pageSchema ? [pageSchema] : [])
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="ja" href={new URL(languageAlternates.ja ?? '/', siteConfig.url).href} />
-    <link rel="alternate" hreflang="en" href={new URL(languageAlternates.en ?? '/en/', siteConfig.url).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(languageAlternates.ja ?? '/', siteConfig.url).href} />
+    {languageAlternates.ja && <link rel="alternate" hreflang="ja" href={new URL(languageAlternates.ja, siteConfig.url).href} />}
+    {languageAlternates.en && <link rel="alternate" hreflang="en" href={new URL(languageAlternates.en, siteConfig.url).href} />}
+    {languageAlternates.ja && <link rel="alternate" hreflang="x-default" href={new URL(languageAlternates.ja, siteConfig.url).href} />}
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={lang === 'en' ? 'Blog RSS (English)' : 'ブログ RSS'} href={lang === 'en' ? '/en/rss.xml' : '/rss.xml'} />
