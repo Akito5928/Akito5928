@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getPostUrl, getTagSlug, getTagUrl, sortPosts, formatPostDate } from '../../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => data.lang === 'ja' && !data.draft);
+  const tags = new Map<string, string>();
+  for (const post of posts) for (const tag of post.data.tags) tags.set(getTagSlug(tag), tag);
+  return [...tags].map(([slug, tag]) => ({ params: { tag: slug }, props: { tag, posts: sortPosts(posts.filter((post) => post.data.tags.includes(tag))) } }));
+}
+const { tag, posts } = Astro.props;
+---
+<BaseLayout title={`Tag: ${tag}`} description={`「${tag}」タグの記事一覧`}>
+  <main id="main" class="container page"><a class="back" href="/blog/">← Blog</a><p class="eyebrow">TAG ARCHIVE</p><h1>{tag}</h1><p class="intro">{posts.length} 件の記事</p>
+    <div class="post-list">{posts.map((post) => <article class="post"><time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'ja')}</time><h2><a href={getPostUrl(post)}>{post.data.title}</a></h2><p>{post.data.description}</p><ul class="tags">{post.data.tags.map((item) => <li><a href={getTagUrl(item, 'ja')}>{item}</a></li>)}</ul></article>)}</div>
+  </main>
+</BaseLayout>
+<style>
+.page{max-width:760px;padding-block:3rem 7rem}.back{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em;margin:.2em 0}.intro{color:var(--color-muted)}.post-list{margin-top:3rem;border-top:1px solid var(--color-border)}.post{padding:1.6rem 0;border-bottom:1px solid var(--color-border)}time{font-size:.85rem;color:var(--color-muted)}h2{margin:.35rem 0;font-size:1.35rem}h2 a{color:var(--color-text);text-decoration:none}.post p{margin:.35rem 0;color:var(--color-muted)}.tags{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:.8rem 0 0}.tags li{font-size:.75rem;background:color-mix(in srgb,var(--color-accent),transparent 92%);padding:.15rem .55rem;border-radius:999px}.tags a{color:var(--color-accent);text-decoration:none}
+</style>
