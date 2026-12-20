@@ -58,3 +58,8 @@ Draft articles are excluded from article lists and static article routes. Keep u
 - Article dates and tags are shown on indexes and detail pages.
 
 Pagination, tag archives, table of contents, translation links, reading-time estimates, search, RSS, and sitemap integration are scheduled for subsequent blog-engine work.
+
+
+## Starter templates
+
+Copy `blog/ja/_template.md` or `blog/en/_template.md` when creating a new article. The templates are intentionally marked `draft: true`; change this to `false` only when the article is ready to publish.
