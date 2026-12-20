@@ -1,19 +1,42 @@
-<button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+---
+interface Props { lang?: 'ja' | 'en'; }
+const { lang = 'ja' } = Astro.props;
+const label = lang === 'ja' ? 'テーマを切り替え' : 'Toggle color theme';
+---
+<button class="theme-toggle" type="button" aria-label={label} aria-pressed="false">
   <span aria-hidden="true">◐</span>
 </button>
 <script>
-  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
   const root = document.documentElement;
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-  button?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-  button?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
-    button.setAttribute('aria-pressed', String(next === 'dark'));
+
+  function syncThemeControl() {
+    const isDark = root.dataset.theme === 'dark';
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(isDark)));
+  }
+
+  syncThemeControl();
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+      syncThemeControl();
+    });
   });
 </script>
 <style>
-.theme-toggle { display:inline-grid; place-items:center; width:2.25rem; height:2.25rem; border:1px solid var(--color-border); border-radius:50%; color:var(--color-text); background:var(--color-surface); cursor:pointer; }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.theme-toggle:hover { border-color: var(--color-accent); }
 </style>
