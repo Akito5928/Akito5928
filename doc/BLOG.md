@@ -47,18 +47,22 @@ English articles use `lang: en` and live under `blog/en/`. Use the same `transla
 | `tags` | No | List of tags |
 | `draft` | No | Set `true` to exclude from production |
 
-Draft articles are excluded from article lists and static article routes. Keep unfinished writing marked `draft: true`.
+Draft articles are excluded from article lists, tag archives, and static article routes. Keep unfinished writing marked `draft: true`.
 
 ## Current implementation
 
 - Markdown collection loads from the root-level `blog/` directory.
-- Japanese and English indexes are separate.
+- Japanese and English indexes are separate, with 10 articles per page.
+- Additional pages use `/blog/page/2/` and `/en/blog/page/2/` URL patterns.
+- Tag names link to generated tag archives under `/blog/tags/{tag}/` and `/en/blog/tags/{tag}/`.
 - Article detail pages are generated at build time.
-- Draft articles are excluded.
-- Article dates and tags are shown on indexes and detail pages.
+- Draft articles are excluded from all public blog routes.
+- Article dates, tags, and estimated reading times are shown.
+- Article headings (H2/H3) generate a table of contents when present.
+- Newer and older article navigation is shown at the bottom of each article.
+- Reading time is estimated using language-aware character/word counts.
 
-Pagination, tag archives, table of contents, translation links, reading-time estimates, search, RSS, and sitemap integration are scheduled for subsequent blog-engine work.
-
+Translation switching, full-text search, RSS, and sitemap integration are scheduled for subsequent blog-engine work.
 
 ## Starter templates
 
