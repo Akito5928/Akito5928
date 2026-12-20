@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import LanguageSwitch from '../components/LanguageSwitch.astro';
 ---
 <BaseLayout
   title="Akito's Website"
@@ -15,6 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <a href="/links/">Links</a>
         <a href="/contact/">Contact</a>
       </nav>
+      <div class="tools"><LanguageSwitch lang="ja" href="/en/" /><ThemeToggle /></div>
     </header>
 
     <section class="hero">
@@ -36,7 +39,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section id="projects" class="section">
       <p class="section-label">PROJECTS</p>
       <h2>作っているもの</h2>
-      <p>現在、プロジェクト紹介ページを準備しています。</p>
+      <p>BTE、Arbor、Meloaなど、さまざまなプロジェクトを開発しています。</p>
       <a href="/projects/">プロジェクト一覧を見る ↗</a>
     </section>
 
@@ -56,6 +59,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   .site-header { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding-block:1.5rem; border-bottom:1px solid var(--color-border); }
+  .tools { display:flex; align-items:center; gap:1rem; }
   .brand { color:var(--color-text); font-size:1.25rem; font-weight:750; letter-spacing:-.04em; text-decoration:none; }
   .brand span { color:var(--color-accent); }
   nav { display:flex; flex-wrap:wrap; gap:1.25rem; }
@@ -72,5 +76,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .section { max-width:720px; padding-block:3.5rem; border-top:1px solid var(--color-border); }
   .section p:not(.section-label) { color:var(--color-muted); }
   .site-footer { display:flex; justify-content:space-between; gap:1rem; padding-block:2rem; margin-top:3rem; border-top:1px solid var(--color-border); color:var(--color-muted); font-size:.85rem; }
-  @media (max-width:640px) { .site-header { align-items:flex-start; flex-direction:column; gap:1rem; } nav { gap:.85rem; } .site-footer { flex-direction:column; } }
+  @media (max-width:640px) { .site-header { align-items:flex-start; flex-wrap:wrap; gap:1rem; } nav { gap:.85rem; } .tools { margin-left:auto; } .site-footer { flex-direction:column; } }
 </style>
