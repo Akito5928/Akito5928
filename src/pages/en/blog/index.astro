@@ -1,7 +1,32 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPostUrl, sortPosts, formatPostDate } from '../../../lib/blog';
+
+const posts = sortPosts(await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft));
 ---
 <BaseLayout lang="en" title="Blog" description="Notes and articles by Akito.">
-  <main class="container page"><a href="/en/">← Home</a><p class="eyebrow">BLOG</p><h1>Notes & ideas.</h1><p>The blog is being prepared. Articles will be written in Markdown and discovered automatically during the build.</p></main>
+  <main id="main" class="container page">
+    <a class="back" href="/en/">← Home</a>
+    <p class="eyebrow">BLOG</p>
+    <h1>Notes & ideas.</h1>
+    <p class="intro">Development notes, thoughts, and things worth sharing.</p>
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post) => (
+          <article class="post">
+            <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'en')}</time>
+            <h2><a href={getPostUrl(post)}>{post.data.title}</a></h2>
+            <p>{post.data.description}</p>
+            {post.data.tags.length > 0 && <ul class="tags">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="empty">No articles yet. Add Markdown files to <code>blog/en/</code> and they will appear here automatically.</p>
+    )}
+  </main>
 </BaseLayout>
-<style>.page{max-width:760px;padding-block:3rem 7rem}.page>a{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em}p{color:var(--color-muted)}</style>
+<style>
+.page{max-width:760px;padding-block:3rem 7rem}.back{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em;margin:.2em 0}.intro,.empty{color:var(--color-muted)}.post-list{margin-top:3rem;border-top:1px solid var(--color-border)}.post{padding:1.6rem 0;border-bottom:1px solid var(--color-border)}time{font-size:.85rem;color:var(--color-muted)}h2{margin:.35rem 0;font-size:1.35rem;letter-spacing:-.02em}h2 a{color:var(--color-text);text-decoration:none}h2 a:hover{color:var(--color-accent)}.post p{margin:.35rem 0;color:var(--color-muted)}.tags{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:.8rem 0 0}.tags li{font-size:.75rem;color:var(--color-accent);background:color-mix(in srgb,var(--color-accent),transparent 92%);padding:.15rem .55rem;border-radius:999px}
+</style>
