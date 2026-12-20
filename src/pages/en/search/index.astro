@@ -10,10 +10,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   </main>
 </BaseLayout>
 <script>
-const input = document.querySelector('#blog-search');
-const status = document.querySelector('#search-status');
-const results = document.querySelector('#search-results');
-let entries = [];
+const input = document.querySelector<HTMLInputElement>('#blog-search');
+const status = document.querySelector<HTMLElement>('#search-status');
+const results = document.querySelector<HTMLElement>('#search-results');
+type SearchEntry = { title:string; description:string; body:string; url:string; lang:string; date:string; tags:string[] };
+let entries: SearchEntry[] = [];
+if (!input || !status || !results) throw new Error('Search UI is incomplete');
 let ready = false;
 function render() {
   const query = input.value.trim().toLocaleLowerCase();
@@ -21,7 +23,7 @@ function render() {
   if (!query) { status.textContent = ready ? 'Enter a keyword to begin.' : 'Loading search index...'; return; }
   if (!ready) return;
   const terms = query.split(/\\s+/).filter(Boolean);
-  const matches = entries.filter((entry) => entry.lang === 'en' && terms.every((term) => (entry.title+' '+entry.description+' '+entry.body+' '+entry.tags.join(' ')).toLocaleLowerCase().includes(term))).slice(0, 50);
+  const matches = entries.filter((entry: SearchEntry) => entry.lang === 'en' && terms.every((term: string) => (entry.title+' '+entry.description+' '+entry.body+' '+entry.tags.join(' ')).toLocaleLowerCase().includes(term))).slice(0, 50);
   status.textContent = matches.length + ' article(s) found.';
   for (const entry of matches) {
     const article = document.createElement('article'); article.className = 'result';
