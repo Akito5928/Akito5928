@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="About" description="Akitoについて" >
+  <main class="container page">
+    <a href="/">← Home</a>
+    <p class="eyebrow">ABOUT</p>
+    <h1>About me</h1>
+    <p>こんにちは、Akitoです。現在、学生をしながらプログラミングやソフトウェア開発に取り組んでいます。</p>
+    <p>新しいアイデアを考えたり、自分の想像したものを実際に形にしたりすることが大好きです。</p>
+    <h2>ものづくりについて</h2>
+    <p>ソフトウェア開発を中心に、アプリケーション、プログラミング言語、開発ツールなど、興味を持ったさまざまな分野に挑戦しています。</p>
+    <p>「こんなものがあったら面白そう」「今あるものをもっと良くできないかな？」そんな思いつきをきっかけに、新しいものを作り始めることもあります。</p>
+    <h2>夢</h2>
+    <p>いつか誰もが当たり前のように使うものを作ること。誰かの日常を自然に支えるものを生み出せるよう、これからも学び、作り続けていきます。</p>
+  </main>
+</BaseLayout>
+<style>
+.page { max-width:760px; padding-block:3rem 7rem; }
+.page > a { color:var(--color-muted); text-decoration:none; }
+.eyebrow { margin-top:4rem; color:var(--color-accent); font-size:.75rem; font-weight:700; letter-spacing:.16em; }
+h1 { font-size:clamp(2.5rem,7vw,4rem); letter-spacing:-.05em; }
+h2 { margin-top:2.5rem; }
+p { color:var(--color-muted); line-height:1.9; }
+</style>
