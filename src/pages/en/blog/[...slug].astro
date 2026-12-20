@@ -1,32 +1,34 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getPostSlug, formatPostDate } from '../../../lib/blog';
+import { getPostSlug, formatPostDate, estimateReadingTime, sortPosts } from '../../../lib/blog';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft);
-  return posts.map((post) => ({ params: { slug: getPostSlug(post) }, props: { post } }));
+  const posts = sortPosts(await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft));
+  return posts.map((post, index) => ({ params: { slug: getPostSlug(post) }, props: { post, newer: posts[index - 1], older: posts[index + 1] } }));
 }
-
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const readingTime = estimateReadingTime(post.body ?? '', 'en');
 ---
 <BaseLayout lang="en" title={post.data.title} description={post.data.description}>
   <main id="main" class="container article-page">
-    <a class="back" href="/en/blog/">← Blog</a>
-    <article>
-      <header>
-        <p class="eyebrow">BLOG</p>
-        <h1>{post.data.title}</h1>
-        <p class="description">{post.data.description}</p>
-        <div class="meta"><time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'en')}</time>{post.data.updatedDate && <span> · Updated {formatPostDate(post.data.updatedDate, 'en')}</span>}</div>
+    <a class="back" href="/en/blog/">← Blog</a><article>
+      <header><p class="eyebrow">BLOG</p><h1>{post.data.title}</h1><p class="description">{post.data.description}</p>
+        <div class="meta"><time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'en')}</time>{post.data.updatedDate && <span> · Updated {formatPostDate(post.data.updatedDate, 'en')}</span>}<span> · {readingTime} min read</span></div>
         {post.data.tags.length > 0 && <ul class="tags">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
       </header>
+      {toc.length > 0 && <nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>{toc.map((heading) => <li class:list={{ nested: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>}
       <div class="prose"><Content /></div>
     </article>
+    <nav class="post-navigation" aria-label="Article navigation">
+      {newer ? <a href={`/en/blog/${getPostSlug(newer)}/`}><span>Newer article</span><strong>← {newer.data.title}</strong></a> : <span />}
+      {older ? <a href={`/en/blog/${getPostSlug(older)}/`} class="older"><span>Older article</span><strong>{older.data.title} →</strong></a> : <span />}
+    </nav>
     <a class="back bottom" href="/en/blog/">← Back to all articles</a>
   </main>
 </BaseLayout>
 <style>
-.article-page{max-width:760px;padding-block:3rem 7rem}.back{color:var(--color-muted);text-decoration:none}.article-page article{margin-top:4rem}header{padding-bottom:2rem;border-bottom:1px solid var(--color-border)}.eyebrow{color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.2;letter-spacing:-.05em;margin:.5rem 0}.description{font-size:1.1rem;color:var(--color-muted)}.meta{font-size:.85rem;color:var(--color-muted)}.tags{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:1rem 0 0}.tags li{font-size:.75rem;color:var(--color-accent);background:color-mix(in srgb,var(--color-accent),transparent 92%);padding:.15rem .55rem;border-radius:999px}.prose{padding-block:2rem;line-height:1.9;overflow-wrap:anywhere}.prose :global(h2){margin-top:2.5em;font-size:1.7rem;letter-spacing:-.03em}.prose :global(h3){margin-top:2em;font-size:1.3rem}.prose :global(a){text-underline-offset:.2em}.prose :global(img){max-width:100%;height:auto;border-radius:12px}.prose :global(pre){overflow-x:auto;padding:1rem;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface)}.prose :global(code){font-size:.9em}.prose :global(blockquote){margin-inline:0;padding:.2rem 1rem;border-left:3px solid var(--color-accent);color:var(--color-muted)}.bottom{display:inline-block;margin-top:2rem}
+.article-page{max-width:760px;padding-block:3rem 7rem}.back{color:var(--color-muted);text-decoration:none}.article-page article{margin-top:4rem}header{padding-bottom:2rem;border-bottom:1px solid var(--color-border)}.eyebrow{color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.2;letter-spacing:-.05em;margin:.5rem 0}.description{font-size:1.1rem;color:var(--color-muted)}.meta{font-size:.85rem;color:var(--color-muted);display:flex;gap:.35rem;flex-wrap:wrap}.tags{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;padding:0;margin:1rem 0 0}.tags li{font-size:.75rem;color:var(--color-accent);background:color-mix(in srgb,var(--color-accent),transparent 92%);padding:.15rem .55rem;border-radius:999px}.toc{margin:2rem 0;padding:1.25rem 1.5rem;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface)}.toc h2{font-size:1rem;margin:0 0 .7rem}.toc ol{margin:0;padding-left:1.25rem}.toc li{padding:.2rem 0}.toc li.nested{margin-left:1rem;font-size:.92em}.toc a{color:var(--color-muted);text-decoration:none}.toc a:hover{color:var(--color-accent)}.prose{padding-block:2rem;line-height:1.9;overflow-wrap:anywhere}.prose :global(h2){margin-top:2.5em;font-size:1.7rem;letter-spacing:-.03em}.prose :global(h3){margin-top:2em;font-size:1.3rem}.prose :global(a){text-underline-offset:.2em}.prose :global(img){max-width:100%;height:auto;border-radius:12px}.prose :global(pre){overflow-x:auto;padding:1rem;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface)}.prose :global(code){font-size:.9em}.prose :global(blockquote){margin-inline:0;padding:.2rem 1rem;border-left:3px solid var(--color-accent);color:var(--color-muted)}.post-navigation{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}.post-navigation a{display:flex;flex-direction:column;gap:.4rem;padding:1rem;border:1px solid var(--color-border);border-radius:10px;text-decoration:none;color:var(--color-text)}.post-navigation a.older{text-align:right}.post-navigation span{font-size:.75rem;color:var(--color-muted)}.post-navigation strong{font-size:.95rem}.bottom{display:inline-block;margin-top:2rem}
 </style>
