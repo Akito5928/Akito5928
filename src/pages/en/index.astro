@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
+import LanguageSwitch from '../../components/LanguageSwitch.astro';
+---
+<BaseLayout lang="en" title="Akito's Website" description="The personal website of Akito.">
+  <main id="main" class="container">
+    <header class="site-header">
+      <a class="brand" href="/en/">Akito<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/en/about/">About</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a href="/en/links/">Links</a><a href="/en/contact/">Contact</a>
+      </nav>
+      <div class="tools"><LanguageSwitch lang="en" href="/" /><ThemeToggle /></div>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">IDEAS INTO REALITY.</p>
+      <h1>Hello, I'm Akito.</h1>
+      <p class="lead">I enjoy exploring ideas, learning new things, and turning them into software.</p>
+      <div class="hero-links"><a class="primary-link" href="/en/about/">About me ↗</a><a href="https://github.com/Akito5928" rel="me">GitHub ↗</a></div>
+    </section>
+    <section class="section"><p class="section-label">ABOUT</p><h2>I love creating things.</h2><p>My main interest is software development, including applications, programming languages, and developer tools.</p></section>
+    <section class="section"><p class="section-label">PROJECTS</p><h2>Things I'm building.</h2><a href="/en/projects/">Explore projects ↗</a></section>
+    <section class="section"><p class="section-label">BLOG</p><h2>Notes, ideas, and development logs.</h2><a href="/en/blog/">Read the blog ↗</a></section>
+    <footer class="site-footer"><span>© {new Date().getFullYear()} Akito</span><span>Ideas into Reality.</span></footer>
+  </main>
+</BaseLayout>
+<style>
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.5rem;border-bottom:1px solid var(--color-border)}.brand{color:var(--color-text);font-size:1.25rem;font-weight:750;text-decoration:none}.brand span{color:var(--color-accent)}nav,.tools{display:flex;align-items:center;gap:1rem}nav a{color:var(--color-muted);font-size:.9rem;text-decoration:none}.hero{padding-block:clamp(6rem,16vw,11rem);max-width:780px}.eyebrow,.section-label{color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{margin:.8rem 0 1rem;font-size:clamp(2.5rem,7vw,5rem);line-height:1.12;letter-spacing:-.06em}h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.04em}.lead{color:var(--color-muted);font-size:1.2rem}.hero-links{display:flex;gap:1.5rem;margin-top:2rem}.hero-links a{text-decoration:none}.primary-link{padding:.8rem 1.1rem;border-radius:999px;color:white;background:var(--color-accent)}.section{max-width:720px;padding-block:3.5rem;border-top:1px solid var(--color-border)}.section p:not(.section-label){color:var(--color-muted)}.site-footer{display:flex;justify-content:space-between;padding-block:2rem;margin-top:3rem;border-top:1px solid var(--color-border);color:var(--color-muted);font-size:.85rem}@media(max-width:700px){.site-header{align-items:flex-start;flex-wrap:wrap}nav{flex-wrap:wrap}.tools{margin-left:auto}.site-footer{flex-direction:column}}
+</style>
