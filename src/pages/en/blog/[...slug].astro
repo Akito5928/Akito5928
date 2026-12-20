@@ -26,7 +26,7 @@ const articleSchema = {
   mainEntityOfPage: articleUrl,
   url: articleUrl,
   author: { '@type': 'Person', name: 'Akito', url: 'https://akito5928.f5.si' },
-  publisher: { '@type: 'Person', name: 'Akito' },
+  publisher: { '@type': 'Person', name: 'Akito' },
   ...(post.data.ogImage ? { image: new URL(post.data.ogImage, 'https://akito5928.f5.si').href } : {}),
 };
 ---
