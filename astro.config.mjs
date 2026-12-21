@@ -13,7 +13,8 @@ export default defineConfig({
         !page.endsWith('/search-index.json') &&
         !page.endsWith('/rss.xml') &&
         !page.endsWith('/robots.txt') &&
-        !page.includes('/404/'),
+        !page.includes('/404/') &&
+        !page.endsWith('/404.html'),
     }),
   ],
 });
