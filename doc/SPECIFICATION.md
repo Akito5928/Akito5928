@@ -1,6 +1,6 @@
 # Akito's Website — Official Specification
 
-Version: 1.1.0
+Version: 1.2.0
 
 The authoritative project specification is maintained in the project planning conversation and this document is its repository copy.
 
@@ -75,6 +75,9 @@ Use the existing repository and direct commits to main. GitHub Actions builds an
 3. Internationalization
 4. Blog engine
 5. SEO, search, theme, and refinements
-6. Testing and release
+6. Whole-site responsive and accessibility refinement
+7. Pre-publication verification and release
+
+Phase 7 completion criteria are tracked in [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md).
 
 The exact behavior must satisfy the acceptance criteria in the project specification. See the other files in this directory for implementation and operation details.
