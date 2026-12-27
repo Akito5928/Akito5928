@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:43:18.891Z",
+  "generatedAt": "2026-12-27T11:58:37.872Z",
   "source": "github",
   "repositories": [
     {
@@ -36,7 +36,7 @@
       "stars": 0,
       "forks": 0,
       "updatedAt": "2026-12-02T11:36:29Z",
-      "pushedAt": "2026-12-27T11:13:50Z",
+      "pushedAt": "2026-12-27T11:57:54Z",
       "topics": [],
       "homepage": null,
       "featured": true
@@ -54,6 +54,34 @@
       "topics": [],
       "homepage": null,
       "featured": true
+    },
+    {
+      "name": "Akito5928",
+      "fullName": "Akito5928/Akito5928",
+      "url": "https://github.com/Akito5928/Akito5928",
+      "description": null,
+      "language": "Astro",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-20T10:54:27Z",
+      "pushedAt": "2026-12-27T11:58:12Z",
+      "topics": [],
+      "homepage": null,
+      "featured": false
+    },
+    {
+      "name": "TerraSignal",
+      "fullName": "Akito5928/TerraSignal",
+      "url": "https://github.com/Akito5928/TerraSignal",
+      "description": null,
+      "language": "C#",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-21T21:19:49Z",
+      "pushedAt": "2026-12-24T21:32:23Z",
+      "topics": [],
+      "homepage": null,
+      "featured": false
     },
     {
       "name": "Meloa",
@@ -83,6 +111,20 @@
         "playlist",
         "privacy-focused"
       ],
+      "homepage": null,
+      "featured": false
+    },
+    {
+      "name": "TripleShorts",
+      "fullName": "Akito5928/TripleShorts",
+      "url": "https://github.com/Akito5928/TripleShorts",
+      "description": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-19T04:58:42Z",
+      "pushedAt": "2026-12-19T21:43:19Z",
+      "topics": [],
       "homepage": null,
       "featured": false
     },
@@ -119,6 +161,81 @@
         "windows-app"
       ],
       "homepage": "https://bte.f5.si/",
+      "featured": false
+    },
+    {
+      "name": "PIF",
+      "fullName": "Akito5928/PIF",
+      "url": "https://github.com/Akito5928/PIF",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-07T12:32:53Z",
+      "pushedAt": "2026-12-11T12:02:17Z",
+      "topics": [],
+      "homepage": null,
+      "featured": false
+    },
+    {
+      "name": "Yosuiro",
+      "fullName": "Akito5928/Yosuiro",
+      "url": "https://github.com/Akito5928/Yosuiro",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-05T00:31:52Z",
+      "pushedAt": "2026-12-05T02:18:31Z",
+      "topics": [],
+      "homepage": null,
+      "featured": false
+    },
+    {
+      "name": "CTD",
+      "fullName": "Akito5928/CTD",
+      "url": "https://github.com/Akito5928/CTD",
+      "description": "CLI Text Database - A local text memo management tool.",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-01T23:24:25Z",
+      "pushedAt": "2026-12-03T21:35:43Z",
+      "topics": [
+        "cli",
+        "cli-tool",
+        "database",
+        "linux",
+        "memo",
+        "open-source",
+        "python",
+        "python3",
+        "rust",
+        "search-file",
+        "search-files",
+        "sqlite",
+        "text",
+        "windows",
+        "windows-10",
+        "windows-11",
+        "windows-app",
+        "windows-tools"
+      ],
+      "homepage": null,
+      "featured": false
+    },
+    {
+      "name": "FTXT",
+      "fullName": "Akito5928/FTXT",
+      "url": "https://github.com/Akito5928/FTXT",
+      "description": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-30T04:04:32Z",
+      "pushedAt": "2026-11-28T01:00:20Z",
+      "topics": [],
+      "homepage": null,
       "featured": false
     }
   ]
