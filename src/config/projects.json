@@ -1,0 +1,28 @@
+{
+  "topic": "portfolio",
+  "featured": ["Arbor", "NVB", "Frontline"],
+  "include": ["BTE", "Arbor", "Meloa", "Frontline", "NVB"],
+  "exclude": [],
+  "overrides": {
+    "BTE": {
+      "jaDescription": "画像・GIF・動画をBraille Artとして表示するツール。",
+      "enDescription": "A tool that renders images, GIFs, and videos as Braille Art."
+    },
+    "Arbor": {
+      "jaDescription": "Chromium Embedded Frameworkを利用した、UIを自由にカスタマイズできるブラウザプロジェクト。",
+      "enDescription": "A customizable desktop browser project built with the Chromium Embedded Framework."
+    },
+    "Meloa": {
+      "jaDescription": "オフラインで音楽を楽しむためのローカル音楽プレイヤー。",
+      "enDescription": "An offline local music player."
+    },
+    "Frontline": {
+      "jaDescription": "Minecraft向けの現代戦FPSプロジェクト。",
+      "enDescription": "A modern warfare FPS project for Minecraft."
+    },
+    "NVB": {
+      "jaDescription": "Visual Basicの読みやすさを継承した、新しい汎用プログラミング言語。",
+      "enDescription": "A beginner-friendly general-purpose programming language inspired by Visual Basic."
+    }
+  }
+}

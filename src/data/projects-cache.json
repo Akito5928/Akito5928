@@ -1,0 +1,76 @@
+{
+  "generatedAt": null,
+  "source": "seed",
+  "repositories": [
+    {
+      "name": "BTE",
+      "fullName": "Akito5928/BTE",
+      "url": "https://github.com/Akito5928/BTE",
+      "description": "画像・GIF・動画をBraille Artとして表示するツール。",
+      "language": null,
+      "stars": null,
+      "forks": null,
+      "updatedAt": null,
+      "pushedAt": null,
+      "topics": [],
+      "homepage": null,
+      "featured": false
+    },
+    {
+      "name": "Arbor",
+      "fullName": "Akito5928/Arbor",
+      "url": "https://github.com/Akito5928/Arbor",
+      "description": "Chromium Embedded Frameworkを利用したブラウザプロジェクト。",
+      "language": null,
+      "stars": null,
+      "forks": null,
+      "updatedAt": null,
+      "pushedAt": null,
+      "topics": [],
+      "homepage": null,
+      "featured": true
+    },
+    {
+      "name": "Meloa",
+      "fullName": "Akito5928/Meloa",
+      "url": "https://github.com/Akito5928/Meloa",
+      "description": "オフラインで音楽を楽しむためのローカル音楽プレイヤー。",
+      "language": null,
+      "stars": null,
+      "forks": null,
+      "updatedAt": null,
+      "pushedAt": null,
+      "topics": [],
+      "homepage": null,
+      "featured": false
+    },
+    {
+      "name": "Frontline",
+      "fullName": "Akito5928/Frontline",
+      "url": "https://github.com/Akito5928/Frontline",
+      "description": "Minecraft向けの現代戦FPSプロジェクト。",
+      "language": null,
+      "stars": null,
+      "forks": null,
+      "updatedAt": null,
+      "pushedAt": null,
+      "topics": [],
+      "homepage": null,
+      "featured": true
+    },
+    {
+      "name": "NVB",
+      "fullName": "Akito5928/NVB",
+      "url": "https://github.com/Akito5928/NVB",
+      "description": "Visual Basicの読みやすさを継承した、新しい汎用プログラミング言語。",
+      "language": null,
+      "stars": null,
+      "forks": null,
+      "updatedAt": null,
+      "pushedAt": null,
+      "topics": [],
+      "homepage": null,
+      "featured": true
+    }
+  ]
+}
