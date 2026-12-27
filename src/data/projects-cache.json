@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:58:37.872Z",
+  "generatedAt": "2026-12-27T22:00:20.352Z",
   "source": "github",
   "repositories": [
     {
@@ -31,13 +31,25 @@
       "name": "NVB",
       "fullName": "Akito5928/NVB",
       "url": "https://github.com/Akito5928/NVB",
-      "description": null,
+      "description": "A Visual Basic-inspired, standalone general-purpose programming language with readable syntax, static typing, a bytecode VM, CLI, and GUI.",
       "language": "Rust",
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-12-02T11:36:29Z",
-      "pushedAt": "2026-12-27T11:57:54Z",
-      "topics": [],
+      "updatedAt": "2026-12-27T21:43:38Z",
+      "pushedAt": "2026-12-27T21:46:24Z",
+      "topics": [
+        "bytecode",
+        "cli",
+        "compiler",
+        "cross-platform",
+        "gui",
+        "open-source",
+        "programming-language",
+        "rust",
+        "statically-typed",
+        "virtual-machine",
+        "visual-basic"
+      ],
       "homepage": null,
       "featured": true
     },
@@ -56,6 +68,20 @@
       "featured": true
     },
     {
+      "name": "FileEmpire",
+      "fullName": "Akito5928/FileEmpire",
+      "url": "https://github.com/Akito5928/FileEmpire",
+      "description": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-27T21:47:20Z",
+      "pushedAt": "2026-12-27T21:47:17Z",
+      "topics": [],
+      "homepage": null,
+      "featured": false
+    },
+    {
       "name": "Akito5928",
       "fullName": "Akito5928/Akito5928",
       "url": "https://github.com/Akito5928/Akito5928",
@@ -64,7 +90,7 @@
       "stars": 0,
       "forks": 0,
       "updatedAt": "2026-12-20T10:54:27Z",
-      "pushedAt": "2026-12-27T11:58:12Z",
+      "pushedAt": "2026-12-27T11:58:45Z",
       "topics": [],
       "homepage": null,
       "featured": false
