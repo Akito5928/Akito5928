@@ -96,7 +96,7 @@ try {
     source: 'github',
     repositories: normalized,
   };
-  await writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\\n`, 'utf8');
+  await writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\n`, 'utf8');
   console.log(`Synced all ${normalized.length} public repositories from GitHub.`);
 } catch (error) {
   if (Array.isArray(previousCache.repositories) && previousCache.repositories.length > 0) {
