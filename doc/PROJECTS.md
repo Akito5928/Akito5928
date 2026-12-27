@@ -3,26 +3,26 @@
 The Projects pages are generated from the cached GitHub repository metadata in
 `src/data/projects-cache.json`.
 
-## Add a project
+## Automatic inclusion
 
-Add the `portfolio` topic to a public repository owned by
-[`Akito5928`](https://github.com/Akito5928). The next scheduled sync (daily)
-or a manual run of the **Deploy to GitHub Pages** workflow will include it.
+Every public repository owned by
+[`Akito5928`](https://github.com/Akito5928) is included automatically. No
+GitHub topic or manual inclusion list is required. Public forks and archived
+repositories are included as well.
 
-The following repositories are also explicitly included to preserve the
-existing curated portfolio: BTE, Arbor, Meloa, Frontline, and NVB. These entries
-remain subject to the public, non-fork, non-archived checks.
+The next scheduled sync (daily), or a manual run of the **Deploy to GitHub
+Pages** workflow, refreshes the list. Repositories that become private or are
+deleted disappear on the next successful sync.
 
 ## Customize presentation
 
 Edit `src/config/projects.json`:
 
 - `featured`: featured repositories, in display order.
-- `include`: repositories included even without the `portfolio` topic.
 - `exclude`: repositories that must never appear.
 - `overrides`: optional Japanese and English descriptions.
 
-The `exclude` list takes precedence over both `include` and the topic.
+The exclusion list is an optional exception to the all-public-repositories rule.
 
 ## Refresh and fallback
 

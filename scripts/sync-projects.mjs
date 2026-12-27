@@ -10,7 +10,6 @@ const apiBase = 'https://api.github.com';
 
 const settings = JSON.parse(await readFile(settingsPath, 'utf8'));
 const previousCache = JSON.parse(await readFile(cachePath, 'utf8'));
-const include = new Set(settings.include || []);
 const exclude = new Set(settings.exclude || []);
 const featuredOrder = new Map((settings.featured || []).map((name, index) => [name, index]));
 
@@ -78,12 +77,9 @@ function normalize(repository) {
 try {
   const repositories = await fetchRepositories();
   const valid = repositories.filter((repository) => {
-    const name = repository.name;
     const isOwner = repository.owner?.login?.toLowerCase() === owner.toLowerCase();
     const isPublic = repository.private === false && repository.visibility !== 'private';
-    const isEligible = (repository.topics || []).includes(settings.topic) || include.has(name);
-    return isOwner && isPublic && !repository.archived && !repository.fork &&
-      !exclude.has(name) && isEligible;
+    return isOwner && isPublic && !exclude.has(repository.name);
   });
 
   const normalized = valid.map(normalize).sort((a, b) => {
@@ -100,8 +96,8 @@ try {
     source: 'github',
     repositories: normalized,
   };
-  await writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\n`, 'utf8');
-  console.log(`Synced ${normalized.length} portfolio repositories from GitHub.`);
+  await writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\\n`, 'utf8');
+  console.log(`Synced all ${normalized.length} public repositories from GitHub.`);
 } catch (error) {
   if (Array.isArray(previousCache.repositories) && previousCache.repositories.length > 0) {
     console.warn('GitHub project sync failed; keeping the last known-good cache.');

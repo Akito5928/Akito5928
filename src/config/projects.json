@@ -1,7 +1,5 @@
 {
-  "topic": "portfolio",
   "featured": ["Arbor", "NVB", "Frontline"],
-  "include": ["BTE", "Arbor", "Meloa", "Frontline", "NVB"],
   "exclude": [],
   "overrides": {
     "BTE": {
