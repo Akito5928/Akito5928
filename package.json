@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "sync:projects": "node scripts/sync-projects.mjs"
+    "sync:projects": "node scripts/sync-projects.mjs",
+    "new:post": "node scripts/new-post.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
