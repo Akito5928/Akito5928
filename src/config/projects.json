@@ -1,5 +1,4 @@
 {
-  "featured": ["Arbor", "NVB", "Frontline"],
   "exclude": [],
   "overrides": {
     "BTE": {
