@@ -26,6 +26,7 @@ title: "${title}"
 description: "記事の概要をここに書く"
 pubDate: ${date}
 lang: ${lang}
+translationKey: ${slug}
 tags: []
 draft: true
 ---
@@ -47,4 +48,4 @@ draft: true
 }
 
 console.log(`Created blog/${lang}/${filename}`);
-console.log('Edit the title and description, write your article, then set draft: false to publish.');
+console.log('Edit title and description, write your article, then set draft: false to publish.');
