@@ -14,15 +14,15 @@ The next scheduled sync (daily), or a manual run of the **Deploy to GitHub
 Pages** workflow, refreshes the list. Repositories that become private or are
 deleted disappear on the next successful sync.
 
-## Customize presentation
+## Uniform presentation
 
-Edit `src/config/projects.json`:
+Every repository uses the same card structure and display priority. There is
+no Featured status, pinned list, or per-repository sort priority. Entries are
+ordered by most recently pushed, then by name.
 
-- `featured`: featured repositories, in display order.
-- `exclude`: repositories that must never appear.
-- `overrides`: optional Japanese and English descriptions.
-
-The exclusion list is an optional exception to the all-public-repositories rule.
+Edit `src/config/projects.json` only when a repository needs a localized
+Japanese or English description. The optional `exclude` list is reserved for
+explicit exceptions; by default it is empty.
 
 ## Refresh and fallback
 
