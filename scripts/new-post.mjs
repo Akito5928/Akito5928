@@ -13,7 +13,8 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
   process.exit(1);
 }
 
-const date = new Date().toISOString().slice(0, 10);
+const now = new Date();
+const date = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
 const directory = resolve('blog', lang);
 const filename = `${date}-${slug}.md`;
 const path = resolve(directory, filename);
