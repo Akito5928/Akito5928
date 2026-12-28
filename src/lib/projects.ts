@@ -15,7 +15,6 @@ export interface Project {
   pushedAt: string | null;
   topics: string[];
   homepage: string | null;
-  featured: boolean;
 }
 
 interface ProjectCache {
