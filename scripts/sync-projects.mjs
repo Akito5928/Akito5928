@@ -11,7 +11,6 @@ const apiBase = 'https://api.github.com';
 const settings = JSON.parse(await readFile(settingsPath, 'utf8'));
 const previousCache = JSON.parse(await readFile(cachePath, 'utf8'));
 const exclude = new Set(settings.exclude || []);
-const featuredOrder = new Map((settings.featured || []).map((name, index) => [name, index]));
 
 function safeHomepage(value) {
   if (!value) return null;
@@ -70,7 +69,6 @@ function normalize(repository) {
     pushedAt: repository.pushed_at || null,
     topics: Array.isArray(repository.topics) ? repository.topics : [],
     homepage: safeHomepage(repository.homepage),
-    featured: featuredOrder.has(repository.name),
   };
 }
 
@@ -83,9 +81,6 @@ try {
   });
 
   const normalized = valid.map(normalize).sort((a, b) => {
-    const aRank = featuredOrder.has(a.name) ? featuredOrder.get(a.name) : Number.MAX_SAFE_INTEGER;
-    const bRank = featuredOrder.has(b.name) ? featuredOrder.get(b.name) : Number.MAX_SAFE_INTEGER;
-    if (aRank !== bRank) return aRank - bRank;
     const pushedDifference = Date.parse(b.pushedAt || '') - Date.parse(a.pushedAt || '');
     if (Number.isFinite(pushedDifference) && pushedDifference !== 0) return pushedDifference;
     return a.name.localeCompare(b.name);
