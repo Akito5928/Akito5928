@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 512" role="img" aria-label="AL mark"><path d="M48 390 320 48 343 384 612 338" fill="none" stroke="#0C1738" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 512" role="img" aria-label="AL mark">
+  <style>
+    path { stroke: #0C1738; }
+    @media (prefers-color-scheme: dark) {
+      path { stroke: #F8FAFC; }
+    }
+  </style>
+  <path d="M48 390 320 48 343 384 612 338" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
