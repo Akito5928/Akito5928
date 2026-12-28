@@ -13,27 +13,44 @@ Public URLs omit the language directory prefix:
 - Japanese: `/blog/{slug}/`
 - English: `/en/blog/{slug}/`
 
+## Create a post (recommended)
+
+Use the built-in generator from the repository root:
+
+```bash
+npm run new:post -- ja my-first-post
+npm run new:post -- en my-first-post
+```
+
+The command creates a dated Markdown file with the required metadata, a translation key, and a small writing outline. Use lowercase English letters, numbers, and hyphens for the slug. The file is created under `blog/ja/` or `blog/en/`.
+
+New files start with `draft: true`, so unfinished writing is never published accidentally. When the article is ready, change it to `draft: false`.
+
 ## Article format
 
-Create a Markdown file such as `blog/ja/my-first-post.md`:
+A generated Japanese article looks like this:
 
 ```md
 ---
 title: "記事タイトル"
 description: "記事の概要。検索結果やOGPにも使用します。"
-pubDate: 2026-12-20
+pubDate: 2026-12-29
 lang: ja
 translationKey: my-first-post
-tags:
-  - Development
-ogImage: /blog/images/my-first-post.png
-draft: false
+tags: []
+draft: true
 ---
 
+## はじめに
+
 本文をMarkdownで書きます。
+
+## 本文
+
+## まとめ
 ```
 
-English articles use `lang: en` and live under `blog/en/`. Use the same `translationKey` to associate Japanese and English translations. When both published articles share the same key, each article automatically displays a link to its counterpart. The key is optional for articles that have no translation.
+English articles use `lang: en` and live under `blog/en/`. Use the same `translationKey` to associate Japanese and English translations. When both published articles share the same key, each article automatically displays a link to its counterpart.
 
 ## Frontmatter
 
@@ -46,30 +63,32 @@ English articles use `lang: en` and live under `blog/en/`. Use the same `transla
 | `updatedDate` | No | Last updated date |
 | `translationKey` | No | Shared key for translations |
 | `tags` | No | List of tags |
-| `ogImage` | No | Article-specific social preview image path or absolute URL |
+| `ogImage` | No | Article-specific social preview image |
 | `draft` | No | Set `true` to exclude from production |
 
-Draft articles are excluded from article lists, tag archives, and static article routes. Keep unfinished writing marked `draft: true`.
+## Write and publish
 
-## SEO and social previews
+1. Run the generator.
+2. Edit the title and description at the top of the generated file.
+3. Write the article using Markdown headings, lists, links, images, and code fences.
+4. Add optional tags in `tags: [Astro, Development]`.
+5. Set `draft: false` when ready to publish.
+6. Preview locally with `npm run dev`.
+7. Commit and push to `main`. GitHub Actions builds and deploys the site.
 
-Every page has a canonical URL, language alternate metadata, Open Graph metadata, and an X large-image card. Blog articles can override the shared `/og-default.svg` preview by setting `ogImage`. Prefer a 1200×630 image for article-specific previews.
+## Local preview
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local address printed by Astro.
 
 ## Current implementation
 
 - Markdown collection loads from the root-level `blog/` directory.
 - Japanese and English indexes are separate, with 10 articles per page.
-- Additional pages use `/blog/page/2/` and `/en/blog/page/2/` URL patterns.
-- Tag names link to generated tag archives under `/blog/tags/{tag}/` and `/en/blog/tags/{tag}/`.
-- Article detail pages are generated at build time.
-- Draft articles are excluded from all public blog routes.
-- Article dates, tags, and estimated reading times are shown.
-- Article headings (H2/H3) generate a table of contents when present.
-- Newer and older article navigation is shown at the bottom of each article.
-- Published Japanese/English counterparts sharing the same `translationKey` show a language-switch link near the article title. Draft counterparts are ignored.
-- Articles without a published counterpart do not show a misleading language-switch link.
-- Reading time is estimated using language-aware character/word counts.
-- Static full-text search is available at `/search/` and `/en/search/`.
-- RSS feeds are available at `/rss.xml` and `/en/rss.xml`.
-- Search pages and the JSON search index are discouraged from indexing through robots directives.
-- Sitemap contains published static routes and generated article routes, excluding search, RSS, and 404 endpoints.
+- Tag archives, article detail pages, reading time, table of contents, and newer/older navigation are generated at build time.
+- Published Japanese/English counterparts sharing the same `translationKey` show a language-switch link.
+- Static full-text search and RSS feeds are available in both languages.
