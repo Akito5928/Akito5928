@@ -1,7 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const links = [
+  { name: 'GitHub', description: 'Source code, projects in progress, and development updates.', href: 'https://github.com/Akito5928', label: 'GitHub profile', external: true },
+  { name: 'X', description: 'Short updates and thoughts about what I am working on.', href: 'https://x.com/Akito_5928', label: '@Akito_5928', external: true },
+  { name: 'Projects', description: 'A list of my public projects.', href: '/en/projects/', label: 'Explore projects', external: false },
+  { name: 'Blog', description: 'Development notes, technical articles, and ideas.', href: '/en/blog/', label: 'Read articles', external: false },
+  { name: 'Contact', description: 'Ways to get in touch about projects or other matters.', href: '/en/contact/', label: 'Contact me', external: false },
+];
 ---
-<BaseLayout lang="en" title="Links" description="Find Akito online.">
-  <main class="container page"><a href="/en/">← Home</a><p class="eyebrow">LINKS</p><h1>Find me elsewhere.</h1><ul><li><a href="https://github.com/Akito5928" rel="me">GitHub</a></li><li><a href="https://x.com/Akito_5928" rel="me">X</a></li></ul></main>
+<BaseLayout lang="en" title="Links" description="Official links and profiles for Akito." alternates={{ ja: '/links/', en: '/en/links/' }}>
+  <main id="main" class="container page">
+    <a class="back" href="/en/">← Home</a>
+    <p class="eyebrow">LINKS</p>
+    <h1>Find me elsewhere.</h1>
+    <p class="intro">A collection of my official profiles and places where I share my work.</p>
+    <div class="link-list">
+      {links.map((link) => (
+        <a class="link-card" href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'me noopener noreferrer' : undefined}>
+          <span class="link-copy"><strong>{link.name}</strong><span>{link.description}</span></span>
+          <span class="link-action">{link.label} <span aria-hidden="true">↗</span></span>
+        </a>
+      ))}
+    </div>
+  </main>
 </BaseLayout>
-<style>.page{max-width:760px;padding-block:3rem 7rem}.page>a{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em}li{margin-block:1rem}</style>
+<style>
+.page{max-width:760px;padding-block:3rem 7rem}.back{color:var(--color-muted);text-decoration:none}.eyebrow{margin-top:4rem;color:var(--color-accent);font-size:.75rem;font-weight:700;letter-spacing:.16em}h1{margin:.2em 0;font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em}.intro{color:var(--color-muted)}.link-list{margin-top:3rem;border-top:1px solid var(--color-border)}.link-card{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.35rem 0;border-bottom:1px solid var(--color-border);color:var(--color-text);text-decoration:none}.link-card:hover strong,.link-card:hover .link-action{color:var(--color-accent)}.link-copy{display:grid;gap:.25rem}.link-copy strong{font-size:1.1rem}.link-copy>span{color:var(--color-muted);font-size:.9rem}.link-action{flex-shrink:0;color:var(--color-accent);font-size:.85rem}@media(max-width:560px){.link-card{align-items:flex-start;flex-direction:column;gap:.5rem}}
+</style>
